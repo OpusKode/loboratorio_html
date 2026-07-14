@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Componentes prontos — Laboratório Visual de HTML &amp; CSS</title>
+  <meta name="description" content="Componentes de site do mundo real — botões, cards, menus, letreiros — desmontados peça por peça, com HTML, CSS e controles ao vivo.">
+  <script>
+    // Aplica o tema salvo (ou o do sistema) antes da página pintar
+    (function () {
+      try {
+        var t = localStorage.getItem('lab-tema');
+        if (t !== 'claro' && t !== 'escuro') {
+          t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.setAttribute('data-tema', t);
+      } catch (e) { document.documentElement.setAttribute('data-tema', 'claro'); }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/demo.css">
+</head>
+<body data-pagina="componentes">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <button type="button" class="btn-icone btn-menu" aria-label="Abrir menu de categorias" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a class="marca" href="index.html">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v6L4.5 17.5A2.5 2.5 0 0 0 6.7 21h10.6a2.5 2.5 0 0 0 2.2-3.5L14 8V2"/><path d="M8 2h8"/><path d="M7 15h10"/></svg></span>
+      <span class="texto">Laboratório Visual</span>
+    </a>
+    <nav class="topo-nav" aria-label="Páginas do site">
+      <a href="index.html">Início</a>
+      <a href="html.html">HTML</a>
+      <a href="css.html">CSS</a>
+      <a href="componentes.html" aria-current="page">Componentes</a>
+    </nav>
+    <div class="topo-espaco"></div>
+    <div class="busca-topo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="busca-pagina" class="pular">Buscar componentes</label>
+      <input type="search" id="busca-pagina" placeholder="Buscar componente… (ex.: botão, menu)" autocomplete="off">
+      <kbd>/</kbd>
+    </div>
+    <button type="button" class="btn-icone btn-tema" aria-label="Alternar tema claro/escuro">
+      <svg class="icone-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="icone-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+
+  <div class="leiaute">
+    <aside class="lateral" aria-label="Categorias">
+      <p class="lateral-titulo">Categorias de componentes</p>
+      <nav id="nav-categorias" aria-label="Categorias de componentes"></nav>
+    </aside>
+
+    <main class="conteudo" id="conteudo">
+      <div class="intro-pagina">
+        <h1>Componentes <span class="grad">prontos</span> 🧩</h1>
+        <p>Peças de verdade que você vê em todo site — botões, cards, menus, letreiros — desmontadas
+          para você entender <strong>como cada uma é feita</strong>. Veja o HTML, o CSS, os ingredientes
+          usados… e mexa nos controles para deixá-las com a sua cara.</p>
+      </div>
+      <p class="resumo-contagem" id="resumo-contagem"></p>
+      <p class="contador-busca" id="contador-busca" aria-live="polite"></p>
+      <div class="sem-resultados" id="sem-resultados">
+        <span class="emoji" aria-hidden="true">🔍</span>
+        <strong>Nenhum componente encontrado.</strong><br>Tente outro termo, como “botão”, “menu” ou “letreiro”.
+      </div>
+      <div id="cards"></div>
+    </main>
+  </div>
+
+  <div class="veu" aria-hidden="true"></div>
+  <button type="button" class="voltar-topo" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="js/dados-componentes.js"></script>
+  <script src="js/playground.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/busca.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

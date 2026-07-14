@@ -1,0 +1,406 @@
+/* ============================================================
+   demo.css — cards de demonstração, bloco de código,
+   resultado ao vivo e controles do playground
+   ============================================================ */
+
+/* ------------------------------ Card ------------------------------ */
+.card {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-g);
+  box-shadow: var(--sombra-1);
+  padding: 24px 24px 22px;
+  /* a distância até o topo fixo vem do scroll-padding-top do html */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.card:hover { box-shadow: var(--sombra-2); }
+
+/* Destaque quando o card é alvo de um link/âncora */
+.card.flash { animation: card-flash 1.6s ease-out 1; }
+@keyframes card-flash {
+  0%, 45% { border-color: var(--primaria); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primaria) 25%, transparent); }
+  100% { border-color: var(--borda); }
+}
+
+.card-topo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.card-titulo {
+  margin: 0;
+  font-size: 1.22rem;
+  font-weight: 800;
+}
+.card-titulo a { color: inherit; }
+.card-titulo a:hover { text-decoration: none; }
+.card-titulo a:hover code::after { opacity: 0.6; }
+.card-titulo code {
+  background: var(--indigo-suave);
+  color: var(--primaria);
+  padding: 3px 12px;
+  border-radius: 10px;
+  font-size: 0.95em;
+}
+.card-titulo code::after {
+  content: " #";
+  opacity: 0;
+  font-size: 0.8em;
+  transition: opacity 0.15s;
+}
+
+.chip {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--texto-3);
+  background: var(--superficie-2);
+  border: 1px solid var(--borda);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.card-desc {
+  color: var(--texto-2);
+  max-width: 860px;
+  margin-bottom: 18px;
+}
+.card-desc code {
+  background: var(--superficie-2);
+  border: 1px solid var(--borda);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.85em;
+  color: var(--texto);
+}
+
+/* Código + resultado lado a lado */
+.card-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .card-grade { grid-template-columns: 1fr; }
+}
+
+.painel {
+  border-radius: var(--raio);
+  border: 1px solid var(--borda);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Coluna que empilha os blocos de código (1 nos cards comuns, 2 nos componentes) */
+.coluna-codigo {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+}
+
+/* Chips de "ingredientes" dos componentes */
+.ingredientes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: -6px 0 18px;
+}
+.ing-rotulo {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--texto-3);
+}
+.ingredientes .ing {
+  border: 1px solid var(--borda);
+  background: var(--superficie-2);
+  border-radius: 999px;
+  padding: 2px 11px;
+  transition: all 0.15s;
+}
+.ingredientes .ing code {
+  font-size: 0.78rem;
+  color: var(--texto-2);
+  font-weight: 600;
+}
+.ingredientes .ing:hover {
+  border-color: var(--primaria);
+  background: var(--indigo-suave);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+.ingredientes .ing:hover code { color: var(--primaria); }
+
+.painel-rotulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.painel-rotulo .bolinha {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* --------- Painel de código --------- */
+.painel-codigo {
+  background: var(--codigo-fundo);
+  border-color: var(--codigo-borda);
+}
+.painel-codigo .painel-rotulo {
+  color: #94A3B8;
+  border-bottom: 1px solid var(--codigo-borda);
+}
+.painel-codigo .bolinha { background: var(--rosa); }
+
+.btn-copiar {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #94A3B8;
+  border: 1px solid var(--codigo-borda);
+  transition: color 0.15s, border-color 0.15s;
+}
+.btn-copiar:hover { color: #E2E8F0; border-color: #475569; }
+.btn-copiar.copiado { color: #4ADE80; border-color: #166534; }
+.btn-copiar svg { width: 13px; height: 13px; }
+
+.painel-codigo pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  flex: 1;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--codigo-texto);
+  tab-size: 2;
+  scrollbar-width: thin;
+}
+
+/* Cores da sintaxe (sempre sobre fundo escuro) */
+.tk-tag  { color: #F472B6; }
+.tk-attr { color: #A5B4FC; }
+.tk-str  { color: #86EFAC; }
+.tk-com  { color: #64748B; font-style: italic; }
+.tk-num  { color: #FDBA74; }
+.tk-prop { color: #7DD3FC; }
+.tk-sel  { color: #FCD34D; }
+.tk-fun  { color: #C4B5FD; }
+.tk-at   { color: #F472B6; font-weight: 600; }
+.tk-var  { color: #5EEAD4; }
+.tk-val  { color: #E2E8F0; }
+.tk-pont { color: #94A3B8; }
+
+/* O bloco de código pisca suavemente quando um controle muda o valor */
+.painel-codigo pre.codigo-vivo {
+  animation: codigo-pisca 0.45s ease-out 1;
+}
+@keyframes codigo-pisca {
+  0% { background: rgb(253 186 116 / 0.16); }
+  100% { background: transparent; }
+}
+
+/* --------- Painel de resultado --------- */
+.painel-resultado { background: var(--superficie); }
+.painel-resultado .painel-rotulo {
+  color: var(--texto-3);
+  border-bottom: 1px solid var(--borda);
+}
+.painel-resultado .bolinha {
+  background: var(--verde);
+  animation: pulso-vivo 2.4s ease-in-out infinite;
+}
+@keyframes pulso-vivo {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--verde) 55%, transparent); }
+  60% { box-shadow: 0 0 0 6px transparent; }
+}
+
+.palco {
+  flex: 1;
+  padding: 18px;
+  min-height: 120px;
+  display: block;
+  background:
+    radial-gradient(circle, var(--borda) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--superficie);
+}
+
+/* --------- Controles do playground --------- */
+.controles {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: var(--raio);
+  border: 1.5px dashed var(--borda-forte);
+  background: var(--superficie-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  align-items: flex-end;
+}
+.controles-titulo {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -2px 0 -4px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--primaria);
+}
+.controles-titulo svg { width: 14px; height: 14px; }
+
+.controle { display: flex; flex-direction: column; gap: 6px; min-width: 150px; }
+.controle > label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--texto-2);
+  font-family: "Cascadia Code", Consolas, monospace;
+}
+.controle-linha { display: flex; align-items: center; gap: 10px; }
+
+.controle output {
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: "Cascadia Code", Consolas, monospace;
+  color: var(--primaria);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+/* Range estilizado */
+.controle input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 170px;
+  height: 6px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--primaria) var(--pct, 50%), var(--borda-forte) var(--pct, 50%));
+  outline-offset: 6px;
+  cursor: grab;
+}
+.controle input[type="range"]:active { cursor: grabbing; }
+.controle input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--superficie);
+  border: 3px solid var(--primaria);
+  box-shadow: var(--sombra-1);
+  transition: transform 0.12s;
+}
+.controle input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+.controle input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--superficie);
+  border: 3px solid var(--primaria);
+}
+
+/* Select estilizado */
+.controle select {
+  padding: 7px 32px 7px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--borda-forte);
+  background-color: var(--superficie);
+  color: var(--texto);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.85rem;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+.controle select:hover { border-color: var(--primaria); }
+
+/* Color picker */
+.controle input[type="color"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 52px;
+  height: 34px;
+  padding: 0;
+  border: 1.5px solid var(--borda-forte);
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+}
+.controle input[type="color"]::-webkit-color-swatch-wrapper { padding: 3px; }
+.controle input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
+.controle input[type="color"]::-moz-color-swatch { border: none; border-radius: 7px; }
+
+/* Checkbox */
+.controle-check { flex-direction: row; align-items: center; gap: 8px; min-width: 0; }
+.controle-check input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primaria);
+  cursor: pointer;
+}
+.controle-check label { cursor: pointer; }
+
+/* Botão "rodar de novo" */
+.btn-rodar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-claro));
+  box-shadow: 0 4px 14px -4px rgb(79 70 229 / 0.55);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-rodar:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -4px rgb(79 70 229 / 0.6); }
+.btn-rodar:active { transform: translateY(0) scale(0.97); }
+.btn-rodar svg { width: 15px; height: 15px; }
+
+/* Nota didática dentro do card */
+.card-nota {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ambar) 10%, var(--superficie));
+  border: 1px solid color-mix(in srgb, var(--ambar) 35%, transparent);
+  color: var(--texto-2);
+  font-size: 0.88rem;
+}
+.card-nota strong { color: var(--texto); }
+.card-nota code {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  padding: 0 5px;
+  border-radius: 5px;
+  font-size: 0.85em;
+}

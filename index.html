@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratório Visual de HTML &amp; CSS — aprenda vendo e brincando</title>
+  <meta name="description" content="Um laboratório interativo em português: cada tag HTML e propriedade CSS com código, resultado ao vivo e controles para experimentar.">
+  <script>
+    // Aplica o tema salvo (ou o do sistema) antes da página pintar
+    (function () {
+      try {
+        var t = localStorage.getItem('lab-tema');
+        if (t !== 'claro' && t !== 'escuro') {
+          t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.setAttribute('data-tema', t);
+      } catch (e) { document.documentElement.setAttribute('data-tema', 'claro'); }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/demo.css">
+</head>
+<body data-pagina="inicio" class="pagina-inicial">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="marca" href="index.html">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v6L4.5 17.5A2.5 2.5 0 0 0 6.7 21h10.6a2.5 2.5 0 0 0 2.2-3.5L14 8V2"/><path d="M8 2h8"/><path d="M7 15h10"/></svg></span>
+      <span class="texto">Laboratório Visual</span>
+    </a>
+    <nav class="topo-nav" aria-label="Páginas do site">
+      <a href="index.html" aria-current="page">Início</a>
+      <a href="html.html">HTML</a>
+      <a href="css.html">CSS</a>
+      <a href="componentes.html">Componentes</a>
+    </nav>
+    <div class="topo-espaco"></div>
+    <button type="button" class="btn-icone btn-tema" aria-label="Alternar tema claro/escuro">
+      <svg class="icone-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="icone-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+
+  <main id="conteudo">
+    <!-- Herói com busca global -->
+    <section class="heroi">
+      <span class="selo">🧪 100% interativo · em português · sem instalar nada</span>
+      <h1>Aprenda <span class="grad">HTML &amp; CSS</span><br>vendo e brincando</h1>
+      <p class="sub">Cada tag e cada propriedade com <strong>código</strong>, <strong>resultado ao vivo</strong>
+        e <strong>controles para mexer</strong>. Arraste, clique, mude valores — e entenda de verdade.</p>
+
+      <div class="busca-heroi">
+        <div class="campo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label for="busca-global" class="pular">Buscar tags e propriedades</label>
+          <input type="search" id="busca-global" placeholder="O que você quer aprender? Ex.: flex, botão, sombra…" autocomplete="off">
+        </div>
+        <div class="resultados-globais" id="resultados-globais" role="listbox" aria-label="Resultados da busca"></div>
+        <div class="sugestoes">
+          <span>Populares:</span>
+          <button type="button">flexbox</button>
+          <button type="button">grid</button>
+          <button type="button">margin</button>
+          <button type="button">animação</button>
+          <button type="button">formulário</button>
+          <button type="button">botão</button>
+          <button type="button">letreiro</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trilhas -->
+    <section class="trilhas" aria-label="Trilhas de estudo">
+      <a class="trilha trilha-html" href="html.html">
+        <span class="trilha-icone" aria-hidden="true">&lt;/&gt;</span>
+        <h2>Tags HTML</h2>
+        <p>O esqueleto da página: títulos, textos, links, imagens, tabelas, formulários e muito mais.</p>
+        <span class="trilha-meta" id="meta-html">Explorar →</span>
+      </a>
+      <a class="trilha trilha-css" href="css.html">
+        <span class="trilha-icone" aria-hidden="true">🎨</span>
+        <h2>Propriedades CSS</h2>
+        <p>A roupa da página: cores, tamanhos, posições, flexbox, grid, efeitos e animações.</p>
+        <span class="trilha-meta" id="meta-css">Explorar →</span>
+      </a>
+      <a class="trilha trilha-comp" href="componentes.html">
+        <span class="trilha-icone" aria-hidden="true">🧩</span>
+        <h2>Componentes prontos</h2>
+        <p>Botões, cards, menus e letreiros de verdade — desmontados peça por peça para você personalizar.</p>
+        <span class="trilha-meta" id="meta-comp">Explorar →</span>
+      </a>
+    </section>
+
+    <!-- Como funciona -->
+    <section class="passos" aria-label="Como funciona">
+      <h2>Como funciona? 👀</h2>
+      <p class="passos-sub">Cada item do laboratório é um card com três partes que você vê ao mesmo tempo:</p>
+      <div class="passos-grade">
+        <div class="passo">
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Leia o código</h3>
+          <p>Um trecho pequeno e colorido mostrando exatamente como se escreve. Dá para copiar com um clique.</p>
+        </div>
+        <div class="passo">
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Veja o resultado</h3>
+          <p>O mesmo código renderizado de verdade ao lado — nada de imagem estática, é a página real.</p>
+        </div>
+        <div class="passo">
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Mexa e descubra</h3>
+          <p>Deslize, escolha valores, troque cores… o exemplo <em>e o código</em> mudam na mesma hora.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Índice de categorias -->
+    <section class="indice" aria-label="Índice de categorias">
+      <h2>Índice completo 🗺️</h2>
+      <p class="indice-sub">Vá direto para a categoria que você quer estudar:</p>
+      <div class="indice-grupo">
+        <h3>HTML — estrutura e conteúdo</h3>
+        <div class="fichas" id="fichas-html"></div>
+      </div>
+      <div class="indice-grupo">
+        <h3>CSS — estilo e movimento</h3>
+        <div class="fichas" id="fichas-css"></div>
+      </div>
+      <div class="indice-grupo">
+        <h3>Componentes prontos — peças do mundo real</h3>
+        <div class="fichas" id="fichas-componentes"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>Laboratório Visual de HTML &amp; CSS</strong> — feito para quem está começando.</p>
+    <p>Explore, mexa, quebre e aprenda. É assim que todo desenvolvedor começou. 🚀</p>
+  </footer>
+
+  <script src="js/dados-html.js"></script>
+  <script src="js/dados-css.js"></script>
+  <script src="js/dados-componentes.js"></script>
+  <script src="js/playground.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/busca.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    // Preenche o índice de categorias e as contagens das trilhas
+    document.addEventListener('DOMContentLoaded', function () {
+      function preencher(idFichas, categorias, dados, pagina) {
+        var alvo = document.getElementById(idFichas);
+        if (!alvo || !categorias) return 0;
+        var porCat = {};
+        dados.forEach(function (d) { porCat[d.categoria] = (porCat[d.categoria] || 0) + 1; });
+        categorias.forEach(function (cat) {
+          if (!porCat[cat.id]) return;
+          var a = document.createElement('a');
+          a.href = pagina + '#cat-' + cat.id;
+          a.innerHTML = '<span aria-hidden="true">' + cat.icone + '</span>' + cat.nome +
+            ' <small>(' + porCat[cat.id] + ')</small>';
+          alvo.appendChild(a);
+        });
+        return dados.length;
+      }
+      var nH = preencher('fichas-html', window.CATEGORIAS_HTML, window.DADOS_HTML || [], 'html.html');
+      var nC = preencher('fichas-css', window.CATEGORIAS_CSS, window.DADOS_CSS || [], 'css.html');
+      var nP = preencher('fichas-componentes', window.CATEGORIAS_COMPONENTES, window.DADOS_COMPONENTES || [], 'componentes.html');
+      var mH = document.getElementById('meta-html');
+      var mC = document.getElementById('meta-css');
+      var mP = document.getElementById('meta-comp');
+      if (mH && nH) mH.textContent = nH + ' tags com exemplo ao vivo →';
+      if (mC && nC) mC.textContent = nC + ' propriedades interativas →';
+      if (mP && nP) mP.textContent = nP + ' componentes para personalizar →';
+    });
+  </script>
+</body>
+</html>
